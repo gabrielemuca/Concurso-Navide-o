@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banner Concurso Navideño</title>
+
+    <!-- Fuente Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Montserrat',sans-serif; display:flex; justify-content:center; align-items:center; min-height:100vh; background:transparent; }
+
+        :root {
+            --christmas-red:#D42426;
+            --christmas-dark:#A01214;
+            --snow-white:#ffffff;
+            --gold-accent:#FFD700;
+        }
+
+        .banner {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            background: linear-gradient(160deg, var(--christmas-red), var(--christmas-dark));
+            border-radius:16px;
+            padding:30px 20px;
+            color: var(--snow-white);
+            text-align:center;
+            overflow:hidden;
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+            isolation:isolate;
+            box-shadow:0 10px 25px rgba(160,18,20,0.3);
+        }
+
+        /* Nieve */
+        .snowflake { position:absolute; top:-10px; color:rgba(255,255,255,0.3); font-size:1em; user-select:none; z-index:-1; animation:fall linear infinite; }
+        .snowflake:nth-child(1){ left:10%; animation-duration:4s; animation-delay:0s; }
+        .snowflake:nth-child(2){ left:30%; animation-duration:6s; animation-delay:2s; }
+        .snowflake:nth-child(3){ left:70%; animation-duration:5s; animation-delay:1s; }
+        .snowflake:nth-child(4){ left:90%; animation-duration:7s; animation-delay:3s; }
+
+        @keyframes fall { 0%{ transform:translateY(-10px) translateX(0) rotate(0deg); opacity:0; } 10%{ opacity:1; } 100%{ transform:translateY(400px) translateX(20px) rotate(180deg); opacity:0; } }
+
+        /* Icono musical */
+        .music-icon { width:60px; height:60px; background:rgba(255,255,255,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 5px; backdrop-filter:blur(5px); border:1px solid rgba(255,255,255,0.2); animation:float 3s ease-in-out infinite; }
+        @keyframes float { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
+
+        h2 { font-weight:800; font-size:1.5rem; line-height:1.2; text-transform:uppercase; letter-spacing:-0.5px; margin-bottom:5px; }
+        .year { font-weight:800; }
+
+        p { font-size:0.9rem; line-height:1.4; opacity:0.95; }
+
+        .highlight-box { background: rgba(0,0,0,0.2); padding:10px; border-radius:8px; margin:5px 0; border-left:3px solid var(--gold-accent); }
+        .highlight-text { color: var(--gold-accent); font-weight:600; font-size:0.85rem; display:block; margin-bottom:2px; }
+        .date-text { font-size:0.8rem; opacity:0.9; }
+
+        .btn-container { display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+        .btn { display:block; text-decoration:none; padding:12px 20px; border-radius:50px; font-weight:700; font-size:0.9rem; transition:all 0.3s ease; text-transform:uppercase; cursor:pointer; }
+        .btn-primary { background-color: var(--snow-white); color: var(--christmas-red); box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,0.2); background-color:#f8f8f8; }
+        .btn-secondary { background-color:transparent; color:var(--snow-white); border:2px solid rgba(255,255,255,0.4); }
+        .btn-secondary:hover { background-color:rgba(255,255,255,0.1); border-color:var(--snow-white); }
+
+        .footer-note { font-size:0.7rem; opacity:0.7; margin-top:10px; }
+    </style>
+</head>
+
+<body>
+
+<div class="banner">
+    <div class="snowflake">❄</div>
+    <div class="snowflake">•</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">•</div>
+
+    <div class="music-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Icono musical">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+    </div>
+
+    <h2>Canción Navideña <span class="year">2025</span></h2>
+    <p>¡Graba tu villancico o crea una versión original y gana premios!</p>
+
+    <div class="highlight-box">
+        <span class="highlight-text">📅 Plazo de subida:</span>
+        <span class="date-text">Del 1 al 17 de diciembre</span>
+    </div>
+
+    <div class="btn-container">
+        <a href="https://web.happydonia.com/group/131367/category/249012" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Participar ahora 🎶</a>
+        <a href="https://web.happydonia.com/post/584470" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Ver requisitos 📋</a>
+    </div>
+
+    <div class="footer-note">Ganador: 19 de diciembre</div>
+</div>
+
+</body>
+</html>
